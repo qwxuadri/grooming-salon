@@ -6,6 +6,8 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Відносні шляхи: зібраний сайт працює і на GitHub Pages (/назва-репозиторію/), і з будь-якої теки
+  base: './',
   plugins: [vue(), vueDevTools()],
   resolve: {
     alias: {
