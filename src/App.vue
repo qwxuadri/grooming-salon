@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import CatalogFilters from './components/CatalogFilters.vue'
@@ -7,6 +7,8 @@ import ServiceCard from './components/ServiceCard.vue'
 import EmptyState from './components/EmptyState.vue'
 import AboutSection from './components/AboutSection.vue'
 import AppFooter from './components/AppFooter.vue'
+import CartPanel from './components/CartPanel.vue'
+import { useCart, MAX_QUANTITY } from './composables/useCart.js'
 
 const ALL_CATEGORIES = 'Усі'
 
@@ -17,6 +19,13 @@ const loadError = ref('')
 const selectedCategory = ref(ALL_CATEGORIES)
 const searchQuery = ref('')
 const sortOrder = ref('popular')
+
+// reactive() розгортає ref-и з composable, тому в шаблоні пишемо cart.totalCount без .value
+const cart = reactive(useCart())
+const isCartOpen = ref(false)
+
+const toast = ref('')
+let toastTimer = null
 
 // Каталог лежить у public/data/services.json і завантажується через fetch
 async function loadServices() {
@@ -33,8 +42,6 @@ async function loadServices() {
     isLoading.value = false
   }
 }
-
-onMounted(loadServices)
 
 // Категорії беремо з самих даних, щоб не дублювати їх вручну
 const categories = computed(() => [
@@ -79,10 +86,35 @@ function resetFilters() {
   selectedCategory.value = ALL_CATEGORIES
   searchQuery.value = ''
 }
+
+function showToast(message) {
+  toast.value = message
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => (toast.value = ''), 2200)
+}
+
+function addToCart(service) {
+  cart.add(service)
+  showToast(`«${service.name}» — у кошику`)
+}
+
+function handleKeydown(event) {
+  if (event.key === 'Escape') isCartOpen.value = false
+}
+
+onMounted(() => {
+  loadServices()
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+  clearTimeout(toastTimer)
+})
 </script>
 
 <template>
-  <AppHeader />
+  <AppHeader :cart-count="cart.totalCount" @open-cart="isCartOpen = true" />
 
   <main>
     <HeroSection />
@@ -132,7 +164,11 @@ function resetFilters() {
 
           <TransitionGroup v-else tag="ul" name="list" class="catalog__grid">
             <li v-for="service in filteredServices" :key="service.id" class="catalog__item">
-              <ServiceCard :service="service" />
+              <ServiceCard
+                :service="service"
+                :quantity="cart.quantityOf(service.id)"
+                @add="addToCart"
+              />
             </li>
           </TransitionGroup>
         </template>
@@ -143,6 +179,25 @@ function resetFilters() {
   </main>
 
   <AppFooter />
+
+  <CartPanel
+    :open="isCartOpen"
+    :items="cart.items"
+    :total-count="cart.totalCount"
+    :subtotal="cart.subtotal"
+    :total="cart.total"
+    :total-duration="cart.totalDuration"
+    :max-quantity="MAX_QUANTITY"
+    @close="isCartOpen = false"
+    @increment="cart.increment"
+    @decrement="cart.decrement"
+    @remove="cart.remove"
+    @clear="cart.clear"
+  />
+
+  <Transition name="toast">
+    <div v-if="toast" class="toast" role="status">{{ toast }}</div>
+  </Transition>
 </template>
 
 <style scoped>
@@ -183,5 +238,34 @@ function resetFilters() {
   to {
     background-position: -200% 0;
   }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 12px);
 }
 </style>

@@ -1,4 +1,10 @@
 <script setup>
+defineProps({
+  cartCount: { type: Number, default: 0 },
+})
+
+const emit = defineEmits(['open-cart'])
+
 const links = [
   { href: '#services', label: 'Послуги' },
   { href: '#about', label: 'Про салон' },
@@ -27,6 +33,38 @@ const links = [
           {{ link.label }}
         </a>
       </nav>
+
+      <button
+        class="cart-btn"
+        type="button"
+        :aria-label="`Відкрити кошик, у кошику: ${cartCount}`"
+        @click="emit('open-cart')"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" />
+          <circle cx="10" cy="20.5" r="1.3" />
+          <circle cx="17" cy="20.5" r="1.3" />
+        </svg>
+        <span class="cart-btn__label">Кошик</span>
+        <!-- :key змушує бейдж перемальовуватись при кожній зміні — так спрацьовує анімація -->
+        <span
+          :key="cartCount"
+          class="cart-btn__badge"
+          :class="{ 'cart-btn__badge--empty': !cartCount }"
+        >
+          {{ cartCount }}
+        </span>
+      </button>
     </div>
   </header>
 </template>
@@ -87,5 +125,48 @@ const links = [
 .nav__link:hover {
   color: var(--color-text);
   background: var(--color-surface-soft);
+}
+
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cart-btn:hover {
+  background: #000;
+}
+
+.cart-btn__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  animation: bump 0.35s ease;
+}
+
+.cart-btn__badge--empty {
+  background: rgba(255, 255, 255, 0.2);
+  animation: none;
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.35);
+  }
 }
 </style>
