@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <g id="bow">
+      <path d="M-6 8L-30 70l16-6 8 14L4 14z"/>
+      <path d="M6 8l24 62-16-6-8 14-10-64z"/>
+      <path d="M0 0C-20-40-70-30-60 0-70 30-20 40 0 0z"/>
+      <path d="M0 0C20-40 70-30 60 0 70 30 20 40 0 0z"/>
+      <circle r="14"/>
+    </g>
+  </defs>
+  <rect width="400" height="300" fill="#fff2cc"/>
+  <circle cx="340" cy="60" r="44" fill="#fff" opacity=".6"/>
+  <circle cx="60" cy="250" r="50" fill="#fff" opacity=".55"/>
+  <use href="#bow" transform="translate(150 130)" fill="#c4502b" stroke="#3d2c2e" stroke-width="6" stroke-linejoin="round"/>
+  <use href="#bow" transform="translate(278 182) rotate(14) scale(.78)" fill="#7a5ba6" stroke="#3d2c2e" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M290 80l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#c78b12"/>
+  <path d="M96 222l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#c78b12" opacity=".7"/>
+</svg>

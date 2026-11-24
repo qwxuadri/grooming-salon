@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <g id="foam">
+      <circle cx="112" cy="150" r="20"/>
+      <circle cx="140" cy="140" r="24"/>
+      <circle cx="172" cy="146" r="22"/>
+      <circle cx="204" cy="138" r="26"/>
+      <circle cx="238" cy="144" r="24"/>
+      <circle cx="270" cy="138" r="22"/>
+      <circle cx="296" cy="148" r="20"/>
+    </g>
+  </defs>
+  <rect width="400" height="300" fill="#ddeff7"/>
+  <circle cx="340" cy="56" r="40" fill="#fff" opacity=".6"/>
+  <circle cx="54" cy="252" r="46" fill="#fff" opacity=".55"/>
+  <g stroke="#3d2c2e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M178 96c-20 4-28 30-20 50l20-6z" fill="#b8784e"/>
+    <path d="M262 96c20 4 28 30 20 50l-20-6z" fill="#b8784e"/>
+    <ellipse cx="220" cy="128" rx="50" ry="46" fill="#e9b98f"/>
+  </g>
+  <circle cx="203" cy="118" r="6" fill="#3d2c2e"/>
+  <circle cx="237" cy="118" r="6" fill="#3d2c2e"/>
+  <ellipse cx="220" cy="134" rx="9" ry="6" fill="#3d2c2e"/>
+  <use href="#foam" fill="#3d2c2e" stroke="#3d2c2e" stroke-width="12"/>
+  <use href="#foam" fill="#fff"/>
+  <g stroke="#3d2c2e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M130 244l-10 22M270 244l10 22" fill="none"/>
+    <path d="M90 166h220v24c0 40-30 60-70 60h-80c-40 0-70-20-70-60z" fill="#fff"/>
+    <rect x="78" y="150" width="244" height="20" rx="10" fill="#fff"/>
+    <path d="M114 196h172" fill="none" stroke="#3a86b4" stroke-width="5"/>
+  </g>
+  <g fill="#fff" stroke="#3a86b4" stroke-width="4">
+    <circle cx="92" cy="96" r="16"/>
+    <circle cx="120" cy="62" r="10"/>
+    <circle cx="318" cy="104" r="13"/>
+    <circle cx="300" cy="70" r="8"/>
+  </g>
+</svg>
