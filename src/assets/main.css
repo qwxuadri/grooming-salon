@@ -214,6 +214,20 @@ ul {
   border: 0;
 }
 
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .section-subtitle {
+    margin-bottom: 20px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

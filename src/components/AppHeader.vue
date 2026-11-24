@@ -169,4 +169,24 @@ const links = [
     transform: scale(1.35);
   }
 }
+
+@media (max-width: 720px) {
+  .nav {
+    display: none;
+  }
+
+  .cart-btn {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo__text {
+    font-size: 1.2rem;
+  }
+
+  .cart-btn__label {
+    display: none;
+  }
+}
 </style>

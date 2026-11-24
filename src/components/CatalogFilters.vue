@@ -202,4 +202,24 @@ const sortOptions = [
   text-decoration: underline;
   cursor: pointer;
 }
+
+@media (max-width: 560px) {
+  .search {
+    flex-basis: 100%;
+  }
+
+  .sort {
+    width: 100%;
+  }
+
+  .sort__select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chip {
+    padding: 6px 14px;
+    font-size: 0.95rem;
+  }
+}
 </style>

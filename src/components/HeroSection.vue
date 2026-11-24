@@ -120,4 +120,37 @@ const stats = [
   width: 100%;
   max-width: 520px;
 }
+
+@media (max-width: 860px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero__image {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-top: 28px;
+  }
+
+  .hero__text {
+    font-size: 1rem;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .hero__stats {
+    gap: 16px 24px;
+  }
+
+  .hero__stat {
+    max-width: 140px;
+  }
+}
 </style>

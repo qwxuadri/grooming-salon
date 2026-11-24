@@ -766,4 +766,41 @@ select.input:disabled {
 .modal-leave-to .modal__dialog {
   transform: translateY(16px) scale(0.98);
 }
+
+@media (max-width: 820px) {
+  .booking {
+    grid-template-columns: 1fr;
+  }
+
+  /* На вузьких екранах підсумок кошика показуємо над формою */
+  .booking__summary {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .modal {
+    padding: 0;
+  }
+
+  .modal__dialog {
+    min-height: 100%;
+    padding: 24px 16px 32px;
+    border-radius: 0;
+  }
+
+  .modal__title {
+    font-size: 1.4rem;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .success__details div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
 </style>

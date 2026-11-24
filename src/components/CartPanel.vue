@@ -335,4 +335,17 @@ watch(
 .slide-leave-to {
   transform: translateX(100%);
 }
+
+@media (max-width: 480px) {
+  .cart__header,
+  .cart__content,
+  .cart__footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .promo__input::placeholder {
+    font-size: 0.9rem;
+  }
+}
 </style>

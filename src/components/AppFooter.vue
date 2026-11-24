@@ -89,4 +89,11 @@ const year = new Date().getFullYear()
   color: #a99d97;
   font-size: 0.9rem;
 }
+
+@media (max-width: 720px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
 </style>

@@ -298,4 +298,15 @@ onUnmounted(() => {
   opacity: 0;
   transform: translate(-50%, 12px);
 }
+
+@media (max-width: 480px) {
+  .catalog__grid {
+    gap: 16px;
+  }
+
+  .toast {
+    bottom: 16px;
+    border-radius: var(--radius);
+  }
+}
 </style>

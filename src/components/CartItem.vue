@@ -170,4 +170,17 @@ const lineTotal = computed(() => props.item.price * props.item.quantity)
   background: #fde2e2;
   color: var(--color-danger);
 }
+
+@media (max-width: 380px) {
+  .cart-item {
+    grid-template-columns: 56px 1fr auto;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .cart-item__image {
+    width: 56px;
+    height: 42px;
+  }
+}
 </style>
