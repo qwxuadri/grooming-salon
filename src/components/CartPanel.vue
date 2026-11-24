@@ -1,19 +1,47 @@
 <script setup>
+import { ref, watch } from 'vue'
 import CartItem from './CartItem.vue'
 import EmptyState from './EmptyState.vue'
 import { formatPrice, formatDuration } from '@/utils/format.js'
 
-defineProps({
+const props = defineProps({
   open: { type: Boolean, default: false },
   items: { type: Array, required: true },
   totalCount: { type: Number, default: 0 },
   subtotal: { type: Number, default: 0 },
+  discount: { type: Number, default: 0 },
   total: { type: Number, default: 0 },
   totalDuration: { type: Number, default: 0 },
+  promo: { type: Object, default: null },
+  promoError: { type: String, default: '' },
   maxQuantity: { type: Number, default: 10 },
 })
 
-const emit = defineEmits(['close', 'increment', 'decrement', 'remove', 'clear'])
+const emit = defineEmits([
+  'close',
+  'increment',
+  'decrement',
+  'remove',
+  'clear',
+  'apply-promo',
+  'remove-promo',
+])
+
+const promoInput = ref('')
+const showPromoError = ref(false)
+
+function submitPromo() {
+  showPromoError.value = true
+  emit('apply-promo', promoInput.value)
+}
+
+// Коли промокод застосовано — очищаємо поле
+watch(
+  () => props.promo,
+  (value) => {
+    if (value) promoInput.value = ''
+  },
+)
 </script>
 
 <template>
@@ -59,10 +87,45 @@ const emit = defineEmits(['close', 'increment', 'decrement', 'remove', 'clear'])
       </div>
 
       <footer v-if="items.length" class="cart__footer">
+        <div v-if="promo" class="promo promo--applied">
+          <span>
+            🎉 <strong>{{ promo.code }}</strong> — {{ promo.title }}
+          </span>
+          <button
+            class="promo__remove"
+            type="button"
+            aria-label="Скасувати промокод"
+            @click="emit('remove-promo')"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form v-else class="promo" novalidate @submit.prevent="submitPromo">
+          <label class="visually-hidden" for="promo-code">Промокод</label>
+          <input
+            id="promo-code"
+            v-model="promoInput"
+            class="input promo__input"
+            :class="{ 'input--error': showPromoError && promoError }"
+            placeholder="Промокод, напр. HVOSTYK10"
+            autocomplete="off"
+            @input="showPromoError = false"
+          />
+          <button class="btn btn--outline" type="submit">Застосувати</button>
+        </form>
+        <p v-if="!promo && showPromoError && promoError" class="promo__error" role="alert">
+          {{ promoError }}
+        </p>
+
         <dl class="summary">
           <div class="summary__row">
             <dt>Послуги ({{ totalCount }})</dt>
             <dd>{{ formatPrice(subtotal) }}</dd>
+          </div>
+          <div v-if="discount" class="summary__row summary__row--discount">
+            <dt>Знижка {{ promo.percent }}%</dt>
+            <dd>−{{ formatPrice(discount) }}</dd>
           </div>
           <div v-if="totalDuration" class="summary__row">
             <dt>Тривалість візиту</dt>
@@ -164,6 +227,56 @@ const emit = defineEmits(['close', 'increment', 'decrement', 'remove', 'clear'])
   padding: 18px 24px 24px;
   border-top: 1px solid var(--color-border);
   background: var(--color-bg);
+}
+
+.promo {
+  display: flex;
+  gap: 8px;
+}
+
+.promo__input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.promo__input::placeholder {
+  text-transform: none;
+}
+
+.promo--applied {
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.promo__remove {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.promo__remove:hover {
+  background: rgba(42, 127, 116, 0.15);
+}
+
+.promo__error {
+  margin-top: -4px;
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.summary__row--discount dd {
+  color: var(--color-success);
 }
 
 .summary {

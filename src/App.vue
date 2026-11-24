@@ -185,14 +185,19 @@ onUnmounted(() => {
     :items="cart.items"
     :total-count="cart.totalCount"
     :subtotal="cart.subtotal"
+    :discount="cart.discount"
     :total="cart.total"
     :total-duration="cart.totalDuration"
+    :promo="cart.promo"
+    :promo-error="cart.promoError"
     :max-quantity="MAX_QUANTITY"
     @close="isCartOpen = false"
     @increment="cart.increment"
     @decrement="cart.decrement"
     @remove="cart.remove"
     @clear="cart.clear"
+    @apply-promo="cart.applyPromo"
+    @remove-promo="cart.removePromo"
   />
 
   <Transition name="toast">
