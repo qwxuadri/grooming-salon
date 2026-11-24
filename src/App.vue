@@ -8,6 +8,7 @@ import EmptyState from './components/EmptyState.vue'
 import AboutSection from './components/AboutSection.vue'
 import AppFooter from './components/AppFooter.vue'
 import CartPanel from './components/CartPanel.vue'
+import BookingForm from './components/BookingForm.vue'
 import { useCart, MAX_QUANTITY } from './composables/useCart.js'
 
 const ALL_CATEGORIES = 'Усі'
@@ -23,6 +24,7 @@ const sortOrder = ref('popular')
 // reactive() розгортає ref-и з composable, тому в шаблоні пишемо cart.totalCount без .value
 const cart = reactive(useCart())
 const isCartOpen = ref(false)
+const isBookingOpen = ref(false)
 
 const toast = ref('')
 let toastTimer = null
@@ -98,8 +100,21 @@ function addToCart(service) {
   showToast(`«${service.name}» — у кошику`)
 }
 
+function openBooking() {
+  isCartOpen.value = false
+  isBookingOpen.value = true
+}
+
+// Запис створено — кошик і промокод більше не потрібні
+function handleBooking() {
+  cart.clear()
+  cart.removePromo()
+}
+
 function handleKeydown(event) {
-  if (event.key === 'Escape') isCartOpen.value = false
+  if (event.key !== 'Escape') return
+  if (isBookingOpen.value) isBookingOpen.value = false
+  else isCartOpen.value = false
 }
 
 onMounted(() => {
@@ -198,6 +213,16 @@ onUnmounted(() => {
     @clear="cart.clear"
     @apply-promo="cart.applyPromo"
     @remove-promo="cart.removePromo"
+    @checkout="openBooking"
+  />
+
+  <BookingForm
+    :open="isBookingOpen"
+    :items="cart.items"
+    :total="cart.total"
+    :total-duration="cart.totalDuration"
+    @close="isBookingOpen = false"
+    @submit="handleBooking"
   />
 
   <Transition name="toast">

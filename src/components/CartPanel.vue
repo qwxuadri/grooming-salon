@@ -25,6 +25,7 @@ const emit = defineEmits([
   'clear',
   'apply-promo',
   'remove-promo',
+  'checkout',
 ])
 
 const promoInput = ref('')
@@ -137,6 +138,9 @@ watch(
           </div>
         </dl>
 
+        <button class="btn btn--primary btn--block" type="button" @click="emit('checkout')">
+          Оформити запис
+        </button>
         <button class="btn btn--ghost btn--block" type="button" @click="emit('clear')">
           Очистити кошик
         </button>
