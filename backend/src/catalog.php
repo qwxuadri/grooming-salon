@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-/** Каталог послуг у тому ж форматі, який очікує фронтенд. */
 function getServices(?string $category = null): array
 {
     $sql = 'SELECT s.id, s.name, c.name AS category, s.price, s.duration, s.pet,

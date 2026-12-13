@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 final class ValidationError extends RuntimeException
 {
-    /** @param array<string, string> $fields */
     public function __construct(string $message, public readonly array $fields = [])
     {
         parent::__construct($message);
@@ -18,7 +17,6 @@ function sendJson(mixed $data, int $status = 200): never
     exit;
 }
 
-/** @return array<string, mixed> */
 function readJsonBody(): array
 {
     $data = json_decode(file_get_contents('php://input') ?: '', true);

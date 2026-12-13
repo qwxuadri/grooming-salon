@@ -23,7 +23,6 @@ const selectedCategory = ref(ALL_CATEGORIES)
 const searchQuery = ref('')
 const sortOrder = ref('popular')
 
-// reactive() розгортає ref-и з composable, тому в шаблоні пишемо cart.totalCount без .value
 const cart = reactive(useCart())
 const isCartOpen = ref(false)
 const isBookingOpen = ref(false)
@@ -31,7 +30,6 @@ const isBookingOpen = ref(false)
 const toast = ref('')
 let toastTimer = null
 
-// Каталог і категорії приходять з PHP-бекенду (SQLite-база) через fetch
 async function loadServices() {
   isLoading.value = true
   loadError.value = ''
@@ -59,7 +57,6 @@ const sorters = {
   name: (a, b) => a.name.localeCompare(b.name, 'uk'),
 }
 
-// Фільтр за категорією + пошук за назвою + сортування — усе в одному computed
 const filteredServices = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
 
@@ -107,7 +104,6 @@ function openBooking() {
   isBookingOpen.value = true
 }
 
-// Запис створено — кошик і промокод більше не потрібні
 function handleBooking() {
   cart.clear()
   cart.removePromo()

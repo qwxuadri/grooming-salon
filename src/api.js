@@ -1,4 +1,3 @@
-// Адреса PHP-бекенду. Можна змінити у файлі .env: VITE_API_URL=http://localhost:8000/api
 export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api').replace(/\/$/, '')
 
 async function request(path, { body, ...options } = {}) {

@@ -12,7 +12,6 @@ export function formatDuration(minutes) {
   return rest ? `${hours} год ${rest} хв` : `${hours} год`
 }
 
-// Файли з public/ підключаємо через BASE_URL, щоб шляхи працювали і на GitHub Pages
 export function assetUrl(path) {
   return `${import.meta.env.BASE_URL}${path}`
 }

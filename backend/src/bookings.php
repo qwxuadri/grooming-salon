@@ -8,10 +8,6 @@ const PET_SIZES = ['mini', 'small', 'medium', 'large'];
 const MASTERS = ['any', 'Олена', 'Андрій', 'Марта'];
 const MAX_QUANTITY = 10;
 
-/**
- * Перевіряє заявку, рахує суму за цінами з бази (а не з браузера)
- * і зберігає запис разом з обраними послугами.
- */
 function createBooking(array $input): array
 {
     $data = validateBooking($input);
@@ -70,7 +66,6 @@ function createBooking(array $input): array
     ];
 }
 
-/** @return array<string, string|null> */
 function validateBooking(array $input): array
 {
     $text = static fn (string $key): string => trim((string) ($input[$key] ?? ''));
@@ -150,7 +145,6 @@ function validateBooking(array $input): array
     ];
 }
 
-/** Беремо назви й ціни послуг з бази за їхніми id. */
 function loadBookingItems(mixed $items): array
 {
     if (!is_array($items) || $items === []) {
@@ -184,7 +178,6 @@ function loadBookingItems(mixed $items): array
     ], $services);
 }
 
-/** Список записів — щоб перевірити, що заявки з сайту справді потрапляють у базу. */
 function getBookings(): array
 {
     $bookings = db()->query(

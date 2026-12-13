@@ -8,7 +8,6 @@ require __DIR__ . '/../src/catalog.php';
 require __DIR__ . '/../src/bookings.php';
 
 header('Content-Type: application/json; charset=utf-8');
-// Фронтенд працює на іншому порту (Vite), тому дозволяємо крос-доменні запити
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');

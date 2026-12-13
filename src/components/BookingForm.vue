@@ -14,7 +14,6 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'submit'])
 
-// Графік салону: Вт–Нд з 09:00 до 20:00, понеділок — вихідний
 const OPEN_AT = 9 * 60
 const CLOSE_AT = 20 * 60
 const SLOT_STEP = 30
@@ -64,7 +63,6 @@ const isSending = ref(false)
 const serverError = ref('')
 const serverFieldErrors = ref({})
 
-// Користувач щось виправив — старі помилки від сервера вже неактуальні
 watch(form, () => {
   serverError.value = ''
   serverFieldErrors.value = {}
@@ -93,7 +91,6 @@ const maxDate = toISODate(lastDay)
 
 const isMonday = computed(() => Boolean(form.date) && parseDate(form.date).getDay() === 1)
 
-// Вільний час залежить від тривалості обраних процедур: візит має завершитися до закриття
 const timeSlots = computed(() => {
   if (!form.date || isMonday.value || form.date < today || form.date > maxDate) return []
 
@@ -113,7 +110,6 @@ const timeSlots = computed(() => {
   return slots
 })
 
-// Якщо після зміни дати чи кошика обраний час став недоступним — скидаємо його
 watch(timeSlots, (slots) => {
   if (form.time && !slots.includes(form.time)) form.time = ''
 })
@@ -122,7 +118,6 @@ const NAME_PATTERN = /^[A-Za-zА-Яа-яІіЇїЄєҐґ'’ʼ\- ]{2,40}$/
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE_PATTERN = /^(380\d{9}|0\d{9})$/
 
-// Усі помилки рахуються одним computed — форма перевіряється на кожну зміну полів
 const errors = computed(() => {
   const result = {}
 
@@ -157,7 +152,6 @@ const errors = computed(() => {
 
 const isValid = computed(() => Object.keys(errors.value).length === 0)
 
-// Помилку поля показуємо після того, як користувач з нього пішов, або після спроби відправити
 function errorFor(field) {
   if (serverFieldErrors.value[field]) return serverFieldErrors.value[field]
   return submitted.value || touched[field] ? (errors.value[field] ?? '') : ''
@@ -177,7 +171,6 @@ function itemLabel(item) {
   return item.quantity > 1 ? `${item.name} × ${item.quantity}` : item.name
 }
 
-// Запис відправляється на PHP-бекенд і зберігається в базі; номер і суму повертає сервер
 async function handleSubmit() {
   submitted.value = true
   if (!isValid.value || !props.items.length || isSending.value) return
@@ -223,7 +216,6 @@ function resetForm() {
   serverFieldErrors.value = {}
 }
 
-// Після успішного запису наступного разу відкриваємо вже чисту форму
 watch(
   () => props.open,
   (isOpen) => {
@@ -808,7 +800,6 @@ select.input:disabled {
     grid-template-columns: 1fr;
   }
 
-  /* На вузьких екранах підсумок кошика показуємо над формою */
   .booking__summary {
     position: static;
     order: -1;

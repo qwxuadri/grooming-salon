@@ -101,7 +101,6 @@ ul {
   margin-bottom: 28px;
 }
 
-/* Кнопки */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -165,7 +164,6 @@ ul {
   width: 100%;
 }
 
-/* Поля форм */
 .input {
   width: 100%;
   min-height: 44px;

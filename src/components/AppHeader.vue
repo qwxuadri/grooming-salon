@@ -56,7 +56,6 @@ const links = [
           <circle cx="17" cy="20.5" r="1.3" />
         </svg>
         <span class="cart-btn__label">Кошик</span>
-        <!-- :key змушує бейдж перемальовуватись при кожній зміні — так спрацьовує анімація -->
         <span
           :key="cartCount"
           class="cart-btn__badge"

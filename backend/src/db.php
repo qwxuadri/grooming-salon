@@ -5,10 +5,6 @@ declare(strict_types=1);
 const DATABASE_DIR = __DIR__ . '/../database';
 const DATABASE_FILE = DATABASE_DIR . '/hvostyk.sqlite';
 
-/**
- * Одне з'єднання з SQLite на весь запит.
- * Якщо файлу бази ще немає — створюємо таблиці й заповнюємо їх з seed.sql.
- */
 function db(): PDO
 {
     static $pdo = null;

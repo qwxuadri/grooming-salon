@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-// Перестворює базу з нуля: php backend/init.php
 require __DIR__ . '/src/db.php';
 
 if (file_exists(DATABASE_FILE)) {

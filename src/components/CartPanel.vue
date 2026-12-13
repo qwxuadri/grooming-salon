@@ -36,7 +36,6 @@ function submitPromo() {
   emit('apply-promo', promoInput.value)
 }
 
-// Коли промокод застосовано — очищаємо поле
 watch(
   () => props.promo,
   (value) => {

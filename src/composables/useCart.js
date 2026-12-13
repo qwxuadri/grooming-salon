@@ -5,7 +5,6 @@ export const MAX_QUANTITY = 10
 const CART_KEY = 'hvostyk-cart'
 const PROMO_KEY = 'hvostyk-promo'
 
-// Промокоди салону: код → знижка у відсотках
 export const PROMO_CODES = {
   HVOSTYK10: { percent: 10, title: 'знижка 10% на всі послуги' },
   PERSHYI15: { percent: 15, title: 'перший візит — мінус 15%' },
@@ -23,14 +22,12 @@ function writeStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value))
   } catch {
-    // localStorage може бути недоступним (наприклад, приватний режим) — тоді просто не зберігаємо
   }
 }
 
 function loadCart() {
   const saved = readStorage(CART_KEY)
   if (!Array.isArray(saved)) return []
-  // Відкидаємо пошкоджені записи, якщо хтось змінив localStorage вручну
   return saved.filter(
     (item) =>
       item &&
@@ -47,16 +44,13 @@ function loadPromo() {
 }
 
 export function useCart() {
-  // Початковий стан — те, що збереглося з минулого візиту
   const items = ref(loadCart())
   const promoCode = ref(loadPromo())
   const promoError = ref('')
 
-  // deep: true — щоб реагувати не лише на додавання/видалення, а й на зміну кількості
   watch(items, (value) => writeStorage(CART_KEY, value), { deep: true })
   watch(promoCode, (value) => writeStorage(PROMO_KEY, value))
 
-  // Лічильник, сума і тривалість — computed, тому оновлюються одразу після будь-якої зміни
   const totalCount = computed(() => items.value.reduce((sum, item) => sum + item.quantity, 0))
   const subtotal = computed(() =>
     items.value.reduce((sum, item) => sum + item.price * item.quantity, 0),
