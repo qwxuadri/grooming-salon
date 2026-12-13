@@ -10,10 +10,12 @@ import AppFooter from './components/AppFooter.vue'
 import CartPanel from './components/CartPanel.vue'
 import BookingForm from './components/BookingForm.vue'
 import { useCart, MAX_QUANTITY } from './composables/useCart.js'
+import { fetchServices, fetchCategories } from './api.js'
 
 const ALL_CATEGORIES = 'Усі'
 
 const services = ref([])
+const serverCategories = ref([])
 const isLoading = ref(true)
 const loadError = ref('')
 
@@ -29,26 +31,26 @@ const isBookingOpen = ref(false)
 const toast = ref('')
 let toastTimer = null
 
-// Каталог лежить у public/data/services.json і завантажується через fetch
+// Каталог і категорії приходять з PHP-бекенду (SQLite-база) через fetch
 async function loadServices() {
   isLoading.value = true
   loadError.value = ''
   try {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/services.json`)
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    services.value = await response.json()
+    const [servicesData, categoriesData] = await Promise.all([fetchServices(), fetchCategories()])
+    services.value = servicesData
+    serverCategories.value = categoriesData
   } catch (error) {
     console.error('Не вдалося завантажити каталог:', error)
-    loadError.value = 'Не вдалося завантажити каталог послуг. Перевірте з’єднання та спробуйте ще раз.'
+    loadError.value =
+      'Сервер з каталогом не відповідає. Перевірте, чи запущений бекенд, і спробуйте ще раз.'
   } finally {
     isLoading.value = false
   }
 }
 
-// Категорії беремо з самих даних, щоб не дублювати їх вручну
 const categories = computed(() => [
   ALL_CATEGORIES,
-  ...new Set(services.value.map((service) => service.category)),
+  ...serverCategories.value.filter((category) => category.count > 0).map((category) => category.name),
 ])
 
 const sorters = {
