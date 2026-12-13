@@ -2,12 +2,14 @@
 import { reactive, ref, computed, watch } from 'vue'
 import FormField from './FormField.vue'
 import { formatPrice, formatDuration } from '@/utils/format.js'
+import { createBooking } from '@/api.js'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
   items: { type: Array, required: true },
   total: { type: Number, default: 0 },
   totalDuration: { type: Number, default: 0 },
+  promoCode: { type: String, default: '' },
 })
 
 const emit = defineEmits(['close', 'submit'])
@@ -58,6 +60,15 @@ const form = reactive(createEmptyForm())
 const touched = reactive({})
 const submitted = ref(false)
 const booking = ref(null)
+const isSending = ref(false)
+const serverError = ref('')
+const serverFieldErrors = ref({})
+
+// Користувач щось виправив — старі помилки від сервера вже неактуальні
+watch(form, () => {
+  serverError.value = ''
+  serverFieldErrors.value = {}
+})
 
 function toISODate(date) {
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -148,6 +159,7 @@ const isValid = computed(() => Object.keys(errors.value).length === 0)
 
 // Помилку поля показуємо після того, як користувач з нього пішов, або після спроби відправити
 function errorFor(field) {
+  if (serverFieldErrors.value[field]) return serverFieldErrors.value[field]
   return submitted.value || touched[field] ? (errors.value[field] ?? '') : ''
 }
 
@@ -165,22 +177,41 @@ function itemLabel(item) {
   return item.quantity > 1 ? `${item.name} × ${item.quantity}` : item.name
 }
 
-function handleSubmit() {
+// Запис відправляється на PHP-бекенд і зберігається в базі; номер і суму повертає сервер
+async function handleSubmit() {
   submitted.value = true
-  if (!isValid.value || !props.items.length) return
+  if (!isValid.value || !props.items.length || isSending.value) return
 
-  booking.value = {
-    number: `HV-${String(Date.now()).slice(-6)}`,
-    ownerName: form.ownerName.trim(),
-    phone: form.phone.trim(),
-    petName: form.petName.trim(),
-    dateLabel: dateFormatter.format(parseDate(form.date)),
-    time: form.time,
-    master: form.master === 'any' ? 'перший вільний майстер' : form.master,
-    services: props.items.map(itemLabel).join(', '),
-    total: props.total,
+  isSending.value = true
+  serverError.value = ''
+
+  try {
+    const saved = await createBooking({
+      ...form,
+      promoCode: props.promoCode,
+      items: props.items.map((item) => ({ id: item.id, quantity: item.quantity })),
+    })
+
+    booking.value = {
+      number: saved.number,
+      ownerName: form.ownerName.trim(),
+      phone: form.phone.trim(),
+      petName: form.petName.trim(),
+      dateLabel: dateFormatter.format(parseDate(form.date)),
+      time: form.time,
+      master: form.master === 'any' ? 'перший вільний майстер' : form.master,
+      services: props.items.map(itemLabel).join(', '),
+      total: saved.total,
+    }
+    emit('submit', booking.value)
+  } catch (error) {
+    serverFieldErrors.value = error.fields || {}
+    serverError.value = error.fields
+      ? error.message
+      : 'Не вдалося надіслати запис: сервер не відповідає. Спробуйте ще раз.'
+  } finally {
+    isSending.value = false
   }
-  emit('submit', booking.value)
 }
 
 function resetForm() {
@@ -188,6 +219,8 @@ function resetForm() {
   for (const key of Object.keys(touched)) delete touched[key]
   submitted.value = false
   booking.value = null
+  serverError.value = ''
+  serverFieldErrors.value = {}
 }
 
 // Після успішного запису наступного разу відкриваємо вже чисту форму
@@ -444,9 +477,12 @@ watch(
               <p v-if="submitted && !isValid" class="booking__alert" role="alert">
                 Перевірте поля, позначені червоним.
               </p>
+              <p v-else-if="serverError" class="booking__alert" role="alert">
+                {{ serverError }}
+              </p>
 
-              <button class="btn btn--primary btn--block" type="submit">
-                Підтвердити запис · {{ formatPrice(total) }}
+              <button class="btn btn--primary btn--block" type="submit" :disabled="isSending">
+                {{ isSending ? 'Надсилаємо…' : `Підтвердити запис · ${formatPrice(total)}` }}
               </button>
             </form>
 

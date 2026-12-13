@@ -223,6 +223,7 @@ onUnmounted(() => {
     :items="cart.items"
     :total="cart.total"
     :total-duration="cart.totalDuration"
+    :promo-code="cart.promo?.code ?? ''"
     @close="isBookingOpen = false"
     @submit="handleBooking"
   />
